@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HYPE. | Lot Details & Bidding Room</title>
+  <meta name="description" content="View details and place bids on exclusive curations in the HYPE live auction room. Fully authenticated premium streetwear, watches, and accessories.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-follower" id="custom-cursor-follower"></div>
+
+  <!-- Real-time Bid Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- FIXED GLASS HEADER -->
+  <header class="glass-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">HYPE<span>.</span></a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <ul>
+          <li><a href="index.html#catalog" class="nav-link">AUCTIONS</a></li>
+          <li><a href="index.html#catalog" class="nav-link">SHOP</a></li>
+          <li><a href="sell.html" class="nav-link">SELL WITH US</a></li>
+          <li><a href="index.html#how-it-works" class="nav-link">ABOUT</a></li>
+          <li><a href="index.html#newsletter" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="header-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Search lots..." id="header-search">
+        </div>
+        
+        <button class="btn btn-sm btn-outline">Sign In</button>
+        
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER (Product Detail View) -->
+  <main class="main-wrapper view-panel active" id="product-detail-view" data-product-id="chicago">
+    
+    <section class="section-wrapper">
+      <div class="section-container">
+        
+        <!-- Breadcrumb link back to catalog -->
+        <div class="breadcrumb" style="margin-bottom: 4rem;">
+          <a href="index.html#catalog">Auctions</a> / <span id="det-lot-num">Lot 102</span>
+        </div>
+
+        <div class="detail-layout">
+          
+          <!-- Column 1: Media Stage (Left) -->
+          <div class="detail-gallery-column">
+            <div class="detail-main-stage">
+              <img src="images/jordan_chicago.png" alt="Featured Lot Stage" class="detail-stage-image" id="det-stage-img">
+            </div>
+            
+            <!-- Thumbnails Container -->
+            <div class="detail-thumbs-row" id="det-thumbs-container">
+              <!-- Dynamically populated by script.js -->
+            </div>
+
+            <!-- Provenance Specifications Box -->
+            <div class="works-card" style="text-align: left; padding: var(--card-pad); margin-top: 2rem;">
+              <h4 class="works-headline" style="margin-bottom: 2rem; font-size: 1.6rem; letter-spacing: 0.05em; text-transform: uppercase;">Lot Specifications</h4>
+              <div class="filter-list" style="gap: 1.4rem;">
+                <div class="works-desc" style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Size / Dimensions</span>
+                  <strong style="color: var(--text-primary);" id="det-spec-size">UK 9 / US 10</strong>
+                </div>
+                <div class="works-desc" style="display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.03); padding-top: 1.2rem;">
+                  <span style="color: var(--text-secondary);">Condition Grade</span>
+                  <strong style="color: var(--text-primary);" id="det-spec-cond">Deadstock (DS)</strong>
+                </div>
+                <div class="works-desc" style="display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.03); padding-top: 1.2rem;">
+                  <span style="color: var(--text-secondary);">Curation Rating</span>
+                  <strong style="color: var(--gold-primary);">Grade AAA Authenticated</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Data & Bidding Console (Right) -->
+          <div class="detail-info-column">
+            
+            <div class="hero-data-pane" style="gap: 1.6rem;">
+              <div class="detail-lot-info">
+                <span class="detail-lot-badge">LIVE AUCTION</span>
+              </div>
+              <h1 class="detail-title" id="det-title">Air Jordan 1 Retro High OG 'Chicago' (1985)</h1>
+              <p class="detail-description" id="det-desc">Sourced from private collector, Chicago, IL. Includes original box, papers, and authentication certificates from Hype Curator House.</p>
+            </div>
+
+            <!-- Place Bid action board -->
+            <div class="detail-bid-panel">
+              <div class="detail-bid-box">
+                <div style="display: flex; flex-direction: column;">
+                  <span class="detail-bid-label">Current Bid</span>
+                  <span class="detail-bid-amount" id="det-bid-amount">₹2,88,000</span>
+                </div>
+                
+                <!-- Detail Timer box -->
+                <div class="hero-bid-box" id="detail-timer-block" data-timer-seconds="861">
+                  <span class="detail-bid-label" style="text-align: right; display: block; margin-bottom: 0.4rem;">Time Remaining</span>
+                  <div class="hero-countdown">
+                    <span class="time-num time-hr">00</span>
+                    <span class="time-sep">:</span>
+                    <span class="time-num time-min">14</span>
+                    <span class="time-sep">:</span>
+                    <span class="time-num time-sec">21</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive bid inputs -->
+              <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <label class="label-title" for="bid-input-box" id="det-min-bid-lbl">Minimum Next Bid: Rs. 293,000</label>
+                <div class="detail-bid-input-row">
+                  <div class="detail-bid-field-wrapper">
+                    <span class="detail-bid-currency">₹</span>
+                    <input type="number" class="detail-bid-input" id="bid-input-box" value="293000" min="293000" step="5000">
+                  </div>
+                  <button class="btn btn-gold" id="btn-submit-detail-bid">PLACE BID</button>
+                </div>
+              </div>
+
+              <!-- Trust items checklist -->
+              <div class="trust-checklist">
+                <div class="trust-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>100% Genuine Certified by HYPE Curators</span>
+                </div>
+                <div class="trust-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Bespoke Black-Box Insured Shipping Worldwide</span>
+                </div>
+                <div class="trust-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Provenance Documentation Certificates Encrypted</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bids log feed -->
+            <div class="bid-activity-feed">
+              <h4 class="bid-feed-header">Bidding Activity Log</h4>
+              <div class="bid-feed-list" id="det-bids-feed-list">
+                <!-- Dynamically populated by script.js -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RELATED LOTS CAROUSEL -->
+    <section class="section-wrapper" style="border-top: var(--border-subtle);">
+      <div class="section-container">
+        
+        <div class="section-header">
+          <h2 class="section-headline">Related Lots</h2>
+          <p class="section-subtitle">Additional highly-coveted cultural lots concluding auctions shortly.</p>
+        </div>
+
+        <div class="product-grid" id="det-related-lots-grid">
+          <!-- Dynamically populated by script.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-wrapper" id="newsletter">
+      <div class="newsletter-box">
+        <div class="newsletter-text">
+          <h3 class="newsletter-headline">Lot Notifications</h3>
+          <p class="newsletter-desc">Register to receive exclusive notifications on upcoming catalog drops.</p>
+        </div>
+        <form class="newsletter-form-row" onsubmit="event.preventDefault(); alert('Subscribed to drop alerts.'); this.reset();">
+          <input type="email" placeholder="Enter your email address" required aria-label="Newsletter email">
+          <button type="submit" aria-label="Subscribe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUCCESS BID OVERLAY MODAL -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-modal">
+      <div class="success-icon-ring">✓</div>
+      <h3 class="success-headline">Bid Active</h3>
+      <p class="success-description" id="success-description-text">Your bid of ₹293,000 has been registered in the live auction room.</p>
+      <button class="btn btn-gold" id="success-close-btn">Return to Lot</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-branding">
+        <h3 class="footer-logo">HYPE<span>.</span></h3>
+        <p class="footer-tagline">Rare. Real. Yours.</p>
+        
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Lots</h4>
+        <ul>
+          <li><a href="index.html#catalog">All Auctions</a></li>
+          <li><a href="index.html#catalog">Sneakers</a></li>
+          <li><a href="index.html#catalog">Timepieces</a></li>
+          <li><a href="index.html#catalog">Collectibles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Consign</h4>
+        <ul>
+          <li><a href="sell.html">Sell With Us</a></li>
+          <li><a href="index.html#how-it-works">Our Curation</a></li>
+          <li><a href="#">Valuation Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>House Contacts</h4>
+        <div class="footer-contact-info">
+          <p>London • Paris • Tokyo • Mumbai</p>
+          <p>Tel: <strong>+44 20 7930 1234</strong></p>
+          <p>Email: <strong>concierge@houseofhype.com</strong></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2026 HYPE Auction House. All rights reserved.</p>
+      <p>Authentication Verified • Protected Transactions</p>
+    </div>
+  </footer>
+
+  <!-- Web App JS -->
+  <script src="script.js"></script>
+</body>
+</html>

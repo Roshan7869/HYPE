@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HYPE — Market Pulse · Vision Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    /* =============================================
+       HYPE VISION PREVIEW — Market Pulse + Editorial + Footer
+       Design system mirrors index.html
+       ============================================= */
+
+    /* --- CSS Variables --- */
+    :root {
+      --bg-dark: #070707;
+      --bg-dark-card: #121212;
+      --bg-cream: #e3dacd;
+      --bg-cream-card: #eeeae2;
+      --text-light: #f0ede8;
+      --text-dark: #141312;
+      --text-muted: #8a8580;
+      --text-muted-dark: #7a7570;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-blue: #60a5fa;
+      --accent-amber: #f59e0b;
+      --border-dark: 1px solid rgba(255, 255, 255, 0.06);
+      --border-light: 1px solid rgba(0, 0, 0, 0.08);
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-snappy: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-premium: 0 8px 32px rgba(0, 0, 0, 0.12);
+      --shadow-floating: 0 12px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    /* --- Reset --- */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 62.5%; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: 1.6rem;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    input, button { font-family: inherit; }
+    button { cursor: pointer; border: none; background: transparent; color: inherit; }
+
+    /* --- Scrollbar --- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    /* =============================================
+       LAYOUT HELPERS
+       ============================================= */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 4rem;
+    }
+    .section-padding {
+      padding: 8rem 0;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 3.6rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .section-subtitle {
+      font-size: 1.6rem;
+      color: var(--text-muted-dark);
+      margin-bottom: 4rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 1rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-green { background-color: rgba(16, 185, 129, 0.12); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.2); }
+    .badge-red { background-color: rgba(239, 68, 68, 0.12); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.2); }
+    .badge-amber { background-color: rgba(245, 158, 11, 0.12); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.2); }
+    .badge-blue { background-color: rgba(96, 165, 250, 0.12); color: var(--accent-blue); border: 1px solid rgba(96, 165, 250, 0.2); }
+
+    .trend-up { color: var(--accent-green); }
+    .trend-down { color: var(--accent-red); }
+    .trend-flat { color: var(--text-muted-dark); }
+
+    /* =============================================
+       VISION HEADER
+       ============================================= */
+    .vision-header {
+      background-color: #050505;
+      border-bottom: var(--border-dark);
+      padding: 2.4rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .vision-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .vision-logo {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .vision-logo span { color: var(--accent-green); }
+    .vision-badge-pill {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted-dark);
+      border: 1px solid #333;
+      padding: 0.4rem 1.2rem;
+      text-transform: uppercase;
+    }
+    .vision-nav {
+      display: flex;
+      gap: 3.2rem;
+      align-items: center;
+    }
+    .vision-nav a {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted-dark);
+      transition: var(--transition-snappy);
+      position: relative;
+    }
+    .vision-nav a:hover, .vision-nav a.active { color: var(--text-light); }
+    .vision-nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-green);
+    }
+    .vision-version {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #444;
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       HERO — Market Pulse Banner
+       ============================================= */
+    .pulse-hero {
+      padding: 6rem 0 4rem;
+      background: linear-gradient(180deg, #0a0a0a 0%, var(--bg-dark) 100%);
+      border-bottom: var(--border-dark);
+    }
+    .pulse-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .pulse-hero-title {
+      font-family: var(--font-display);
+      font-size: 5.6rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.6rem;
+    }
+    .pulse-hero-title .highlight {
+      background: linear-gradient(135deg, var(--accent-green), #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pulse-hero-desc {
+      font-size: 1.6rem;
+      color: var(--text-muted-dark);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+    .pulse-hero-live {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      letter-spacing: 0.08em;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: live-pulse 1.5s infinite;
+    }
+    @keyframes live-pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Market Clock */
+    .market-clock {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .market-clock-item {
+      text-align: center;
+    }
+    .market-clock-item .label {
+      font-size: 0.9rem;
+      color: #555;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .market-clock-item .value {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 800;
+    }
+    .market-clock-item .timezone {
+      font-size: 1rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* =============================================
+       MARKET PULSE — STATS BAR
+       ============================================= */
+    .pulse-stats-bar {
+      background-color: #0c0c0c;
+      border-bottom: var(--border-dark);
+      overflow: hidden;
+    }
+    .pulse-stats-track {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      padding: 2rem 0;
+      animation: pulse-ticker 30s linear infinite;
+    }
+    @keyframes pulse-ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .pulse-stat-chip {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      white-space: nowrap;
+      font-family: var(--font-display);
+    }
+    .pulse-stat-chip .ticker-symbol {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text-light);
+    }
+    .pulse-stat-chip .ticker-price {
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+    .pulse-stat-chip .ticker-change {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+    .ticker-change.gain {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--accent-green);
+    }
+    .ticker-change.loss {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--accent-red);
+    }
+    .pulse-stat-chip .ticker-divider {
+      width: 1px;
+      height: 24px;
+      background: #222;
+    }
+
+    /* =============================================
+       MARKET PULSE — INDICES GRID
+       ============================================= */
+    .market-indices {
+      padding: 4rem 0;
+    }
+    .indices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .index-card {
+      background-color: var(--bg-dark-card);
+      border: var(--border-dark);
+      padding: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: var(--transition-snappy);
+    }
+    .index-card:hover {
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-4px);
+    }
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .index-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+    }
+    .index-price {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .index-change-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .index-change {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+    .index-change-badge {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 2px;
+    }
+    .index-micro-chart {
+      height: 48px;
+      margin-top: 0.8rem;
+    }
+    .index-micro-chart svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* =============================================
+       MARKET PULSE — SPLIT LAYOUT (Watchlist + Heatmap)
+       ============================================= */
+    .pulse-main-content {
+      padding: 4rem 0;
+    }
+    .pulse-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .section-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.4rem;
+    }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .section-label span {
+      color: var(--text-muted-dark);
+      font-weight: 400;
+      font-size: 1.4rem;
+    }
+    .section-link {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      letter-spacing: 0.05em;
+      transition: var(--transition-snappy);
+    }
+    .section-link:hover {
+      opacity: 0.8;
+    }
+
+    /* Watchlist Table */
+    .watchlist-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .watchlist-table th {
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #555;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 1.2rem 1.6rem 1.2rem;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .watchlist-table td {
+      padding: 1.6rem 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      vertical-align: middle;
+    }
+    .watchlist-table tr:hover td {
+      background-color: rgba(255,255,255,0.02);
+    }
+    .wl-product {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .wl-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #1a1a1a;
+    }
+    .wl-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .wl-category {
+      font-size: 1rem;
+      color: var(--text-muted-dark);
+    }
+    .wl-price {
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+    .wl-bid {
+      color: var(--text-muted-dark);
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+    .wl-bidders {
+      font-size: 1.1rem;
+      color: var(--text-muted-dark);
+    }
+    .wl-change-up { color: var(--accent-green); font-weight: 700; }
+    .wl-change-down { color: var(--accent-red); font-weight: 700; }
+    .wl-bar-container {
+      width: 80px;
+      height: 4px;
+      background: #1a1a1a;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .wl-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    .wl-bar-fill.bullish { background: var(--accent-green); }
+    .wl-bar-fill.bearish { background: var(--accent-red); }
+
+    /* Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .heatmap-cell {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      border-radius: 4px;
+      transition: var(--transition-snappy);
+    }
+    .heatmap-cell:hover {
+      transform: scale(1.02);
+    }
+    .heatmap-cell.strong-buy { background-color: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.2); }
+    .heatmap-cell.buy { background-color: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.1); }
+    .heatmap-cell.neutral { background-color: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .heatmap-cell.sell { background-color: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.1); }
+    .heatmap-cell.strong-sell { background-color: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.2); }
+    .heatmap-cell .hm-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .heatmap-cell .hm-change {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.8rem;
+    }
+    .heatmap-cell .hm-sentiment {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       MARKET DEPTH / ORDER BOOK
+       ============================================= */
+    .depth-section {
+      padding: 4rem 0;
+      border-top: var(--border-dark);
+    }
+    .depth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .depth-col-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .depth-col-title.bids { color: var(--accent-green); }
+    .depth-col-title.asks { color: var(--accent-red); }
+    .depth-row {
+      display: flex;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      position: relative;
+    }
+    .depth-row .price {
+      font-weight: 700;
+      width: 100px;
+    }
+    .depth-row .size {
+      font-weight: 600;
+      width: 80px;
+      color: var(--text-muted-dark);
+    }
+    .depth-row .total {
+      font-weight: 700;
+      width: 100px;
+      text-align: right;
+    }
+    .depth-bar {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      opacity: 0.08;
+      border-radius: none;
+    }
+    .depth-bar.bids-bar { background: var(--accent-green); }
+    .depth-bar.asks-bar { background: var(--accent-red); }
+
+    /* =============================================
+       EDITORIAL SECTION
+       ============================================= */
+    .editorial-section {
+      padding: 8rem 0;
+      background-color: #080808;
+      border-top: var(--border-dark);
+    }
+    .editorial-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .editorial-header .section-title {
+      font-size: 4.8rem;
+      margin-bottom: 0;
+    }
+    .editorial-header .section-subtitle {
+      margin-bottom: 0;
+      max-width: 500px;
+    }
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+    }
+    /* Featured Article */
+    .featured-article {
+      background-color: var(--bg-dark-card);
+      border: var(--border-dark);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+    .featured-article:hover {
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-6px);
+    }
+    .featured-img-wrapper {
+      height: 320px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-img-wrapper .gradient-orb {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+    }
+    .featured-img-wrapper .orb-a { background: #10b981; top: -20%; left: -10%; }
+    .featured-img-wrapper .orb-b { background: #60a5fa; bottom: -20%; right: -10%; }
+    .featured-img-wrapper svg {
+      width: 6rem;
+      height: 6rem;
+      color: rgba(255,255,255,0.15);
+      z-index: 2;
+    }
+    .featured-content {
+      padding: 3.2rem;
+    }
+    .featured-tag-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+    .featured-content h3 {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .featured-content p {
+      color: var(--text-muted-dark);
+      font-size: 1.5rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 1.2rem;
+      color: #555;
+      font-family: var(--font-display);
+    }
+    .article-meta .author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .article-meta .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .read-time {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .read-time svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+
+    /* Article Sidebar List */
+    .article-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .article-list-item {
+      padding: 2.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      transition: var(--transition-snappy);
+    }
+    .article-list-item:hover {
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--accent-green);
+    }
+    .article-list-item:last-child {
+      border-bottom: none;
+    }
+    .article-list-item .al-thumb {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #181818, #0f0f0f);
+      border: var(--border-dark);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    .article-list-item .al-content {
+      flex: 1;
+    }
+    .article-list-item .al-badge {
+      font-size: 0.9rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .article-list-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .article-list-item .al-meta {
+      font-size: 1.1rem;
+      color: #555;
+      font-family: var(--font-display);
+    }
+
+    /* Editorial second row */
+    .editorial-row-two {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+    .ed-card {
+      background-color: var(--bg-dark-card);
+      border: var(--border-dark);
+      padding: 3.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      transition: var(--transition-snappy);
+    }
+    .ed-card:hover {
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+    }
+    .ed-card .ed-icon {
+      width: 4rem;
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: rgba(255,255,255,0.03);
+      border: var(--border-dark);
+    }
+    .ed-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .ed-card p {
+      font-size: 1.3rem;
+      color: var(--text-muted-dark);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .ed-card .ed-footer {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .ed-card .ed-footer svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      transition: var(--transition-snappy);
+    }
+    .ed-card:hover .ed-footer svg {
+      transform: translateX(4px);
+    }
+
+    /* =============================================
+       HYPE STATS BAR
+       ============================================= */
+    .hype-stats-bar {
+      background-color: var(--bg-cream-card);
+      color: var(--text-dark);
+      border-top: 1.5px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1.5px solid rgba(0, 0, 0, 0.06);
+    }
+    .hype-stats-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hype-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+    .hype-stat-item svg {
+      width: 2.6rem;
+      height: 2.6rem;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+    .hype-stat-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 800;
+      display: block;
+      line-height: 1;
+    }
+    .hype-stat-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .hype-pulse-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      transition: var(--transition-snappy);
+    }
+    .hype-pulse-link svg {
+      width: 1.8rem;
+      height: 1.8rem;
+      transition: var(--transition-snappy);
+    }
+    .hype-pulse-link:hover svg {
+      transform: translateX(5px);
+    }
+
+    /* =============================================
+       HYPE PRODUCT GRID
+       ============================================= */
+    .hype-product-grid-section {
+      background-color: var(--bg-dark);
+      padding: 8rem 4rem;
+    }
+    .hype-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hype-grid-title {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .hype-grid-title span {
+      color: var(--accent-green);
+    }
+    .hype-grid-controls {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+    }
+    .hype-filter-dropdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1.5px solid #333;
+      padding: 0.8rem 0;
+      cursor: pointer;
+      transition: var(--transition-snappy);
+    }
+    .hype-filter-dropdown:hover {
+      border-color: var(--text-light);
+    }
+    .hype-filter-dropdown span:first-child {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted-dark);
+      letter-spacing: 0.08em;
+    }
+    .hype-filter-selected {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+    }
+    .hype-filter-dropdown svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      color: var(--text-muted-dark);
+    }
+    .hype-carousel-nav {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .hype-carousel-btn {
+      background-color: transparent;
+      border: 1px solid #333;
+      width: 4rem;
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: var(--transition-snappy);
+    }
+    .hype-carousel-btn:hover {
+      border-color: var(--text-light);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .hype-carousel-btn svg {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+    .hype-products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+    /* Product Card */
+    .hype-product-card {
+      background-color: var(--bg-dark-card);
+      border: var(--border-dark);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+    .hype-product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+    .hype-card-image-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 90%;
+      overflow: hidden;
+      background-color: #121212;
+    }
+    .hype-card-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hype-product-card:hover .hype-card-image {
+      transform: scale(1.05);
+    }
+    .hype-card-badges {
+      position: absolute;
+      top: 1.6rem;
+      right: 1.6rem;
+      display: flex;
+      gap: 0.8rem;
+      z-index: 2;
+    }
+    .hype-card-live-badge {
+      background-color: rgba(16, 185, 129, 0.9);
+      color: white;
+      padding: 0.4rem 1rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      backdrop-filter: blur(4px);
+    }
+    .hype-card-tag {
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 0.4rem 1rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .hype-card-info {
+      padding: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      flex-grow: 1;
+    }
+    .hype-card-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hype-card-bid-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 1.6rem;
+    }
+    .hype-card-bid {
+      display: flex;
+      flex-direction: column;
+    }
+    .hype-bid-label {
+      font-size: 1rem;
+      color: var(--text-muted-dark);
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .hype-bid-val {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .hype-card-timer {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+    }
+    .hype-card-timer.end-soon {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+    .hype-timer-text {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    .hype-card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      color: var(--text-muted-dark);
+    }
+
+    /* =============================================
+       NEWSLETTER (Bridging to Footer)
+       ============================================= */
+    .newsletter-section {
+      padding: 8rem 0;
+      background-color: #050505;
+      border-top: var(--border-dark);
+      border-bottom: var(--border-dark);
+    }
+    .newsletter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .newsletter-text h2 {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 900;
+      margin-bottom: 1.2rem;
+    }
+    .newsletter-text p {
+      color: var(--text-muted-dark);
+      font-size: 1.5rem;
+      line-height: 1.6;
+    }
+    .newsletter-form-wrap {
+      display: flex;
+      border-bottom: 2px solid #333;
+      padding: 1.4rem 0;
+      align-items: center;
+      transition: var(--transition-snappy);
+    }
+    .newsletter-form-wrap:focus-within {
+      border-color: var(--text-light);
+    }
+    .newsletter-form-wrap input {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      font-size: 1.6rem;
+      font-family: var(--font-body);
+      flex: 1;
+      outline: none;
+    }
+    .newsletter-form-wrap input::placeholder {
+      color: #444;
+    }
+    .newsletter-form-wrap button {
+      display: flex;
+      align-items: center;
+      color: var(--text-light);
+      transition: var(--transition-snappy);
+    }
+    .newsletter-form-wrap button:hover {
+      transform: translateX(4px);
+    }
+    .newsletter-form-wrap svg {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+    .newsletter-checkboxes {
+      display: flex;
+      gap: 2.4rem;
+      margin-top: 1.6rem;
+    }
+    .newsletter-checkboxes label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.2rem;
+      color: var(--text-muted-dark);
+      cursor: pointer;
+    }
+    .newsletter-checkboxes input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-green);
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .main-footer {
+      background-color: #030303;
+      padding: 8rem 0 4rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr 1.2fr;
+      gap: 5rem;
+      margin-bottom: 6rem;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 3.6rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .footer-logo span { color: var(--accent-green); }
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--text-muted-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .footer-desc {
+      font-size: 1.3rem;
+      color: #555;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+    .social-row {
+      display: flex;
+      gap: 1.6rem;
+    }
+    .social-row a {
+      width: 3.6rem;
+      height: 3.6rem;
+      border: 1px solid #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      transition: var(--transition-snappy);
+    }
+    .social-row a:hover {
+      color: var(--text-light);
+      border-color: #555;
+      transform: translateY(-2px);
+    }
+    .social-row svg {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-light);
+      margin-bottom: 2.4rem;
+    }
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .footer-col ul a {
+      font-size: 1.3rem;
+      color: #555;
+      transition: var(--transition-snappy);
+    }
+    .footer-col ul a:hover {
+      color: var(--text-light);
+    }
+
+    .footer-app-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .footer-app-badges .app-store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid #222;
+      padding: 1.2rem 2rem;
+      transition: var(--transition-snappy);
+    }
+    .footer-app-badges .app-store-btn:hover {
+      border-color: #555;
+      transform: translateY(-2px);
+    }
+    .footer-app-badges .app-store-btn svg {
+      width: 2rem;
+      height: 2rem;
+    }
+    .footer-app-badges .app-store-btn .btn-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .footer-app-badges .app-store-btn .btn-text small {
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .footer-app-badges .app-store-btn .btn-text span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-copy {
+      font-size: 1.2rem;
+      color: #333;
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 2.4rem;
+    }
+    .footer-bottom-links a {
+      font-size: 1.1rem;
+      color: #444;
+      transition: var(--transition-snappy);
+    }
+    .footer-bottom-links a:hover {
+      color: var(--text-light);
+    }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+    @media (max-width: 1200px) {
+      .pulse-hero-grid { grid-template-columns: 1fr; }
+      .indices-grid { grid-template-columns: repeat(2, 1fr); }
+      .pulse-split { grid-template-columns: 1fr; }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .editorial-row-two { grid-template-columns: repeat(2, 1fr); }
+      .newsletter-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+      .hype-products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .vision-nav { display: none; }
+      .indices-grid { grid-template-columns: repeat(2, 1fr); }
+      .depth-grid { grid-template-columns: 1fr; }
+      .heatmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .editorial-row-two { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .market-clock { display: none; }
+      .container { padding: 0 2rem; }
+      .hype-products-grid { grid-template-columns: 1fr; }
+      .hype-grid-controls { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+    }
+    @media (max-width: 600px) {
+      .indices-grid { grid-template-columns: 1fr; }
+      .heatmap-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter-checkboxes { flex-direction: column; gap: 0.8rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hype-stats-container { flex-direction: column; align-items: flex-start; padding: 2rem; }
+      .hype-product-grid-section { padding: 4rem 2rem; }
+      .hype-grid-title { font-size: 2.4rem; }
+    }
+
+    /* =============================================
+       ANIMATIONS
+       ============================================= */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-children > * {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .stagger-children.visible > * {
+      animation: stagger-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes stagger-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-children.visible > *:nth-child(1) { animation-delay: 0s; }
+    .stagger-children.visible > *:nth-child(2) { animation-delay: 0.08s; }
+    .stagger-children.visible > *:nth-child(3) { animation-delay: 0.16s; }
+    .stagger-children.visible > *:nth-child(4) { animation-delay: 0.24s; }
+    .stagger-children.visible > *:nth-child(5) { animation-delay: 0.32s; }
+    .stagger-children.visible > *:nth-child(6) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       VISION HEADER
+       ============================ -->
+  <header class="vision-header">
+    <div class="container">
+      <div class="vision-logo">HYPE<span>.</span></div>
+      <nav class="vision-nav">
+        <a href="#pulse">Market Pulse</a>
+        <a href="#products" class="active">Auctions</a>
+        <a href="#editorial">Editorial</a>
+        <a href="#newsletter">Insights</a>
+        <a href="#footer">About</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:1.6rem;">
+        <span class="vision-badge-pill">Vision Preview</span>
+        <span class="vision-version">v0.1 · May 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================
+         HERO — Market Pulse
+         ============================ -->
+    <section class="pulse-hero" id="pulse">
+      <div class="container">
+        <div class="pulse-hero-grid">
+          <div>
+            <h1 class="pulse-hero-title fade-in-up">
+              Market <span class="highlight">Pulse</span>
+            </h1>
+            <p class="pulse-hero-desc fade-in-up">
+              Real-time market intelligence for the global hype economy.
+              Track indices, monitor live auctions, and discover where the
+              smart money is moving.
+            </p>
+            <div class="pulse-hero-live fade-in-up">
+              <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span>LIVE</span>
+              </div>
+              <span style="font-size:1.2rem;color:#555;font-family:var(--font-display);">
+                Market data refreshes every 15s · 12,847 watched items
+              </span>
+            </div>
+          </div>
+          <div class="market-clock fade-in-up" style="justify-self:end;">
+            <div class="market-clock-item">
+              <div class="label">Session</div>
+              <div class="value" style="color:var(--accent-green);">Open</div>
+              <div class="timezone">HYPE Market</div>
+            </div>
+            <div class="market-clock-item">
+              <div class="label">Volume</div>
+              <div class="value">₹4.2Cr</div>
+              <div class="timezone">24H</div>
+            </div>
+            <div class="market-clock-item">
+              <div class="label">Listings</div>
+              <div class="value">1,847</div>
+              <div class="timezone">Active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         TICKER STATS BAR
+         ============================ -->
+    <div class="pulse-stats-bar">
+      <div class="container" style="overflow:hidden;">
+        <div class="pulse-stats-track" id="pulseTicker">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================
+         INDICES GRID
+         ============================ -->
+    <section class="market-indices">
+      <div class="container">
+        <div class="section-label-row">
+          <div class="section-label">HYPE Indices <span>· Benchmark</span></div>
+          <a href="#" class="section-link">View All →</a>
+        </div>
+        <div class="indices-grid stagger-children" id="indicesGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         MARKET PULSE MAIN CONTENT
+         ============================ -->
+    <section class="pulse-main-content">
+      <div class="container">
+        <div class="pulse-split">
+          <!-- Left: Watchlist -->
+          <div>
+            <div class="section-label-row">
+              <div class="section-label">Trending Watchlist <span>· Most watched</span></div>
+              <a href="#" class="section-link">Customize →</a>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="watchlist-table" id="watchlistTable">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Current Bid</th>
+                    <th>Market</th>
+                    <th>24h Change</th>
+                    <th>Momentum</th>
+                    <th>Bidders</th>
+                  </tr>
+                </thead>
+                <tbody id="watchlistBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Right: Heatmap -->
+          <div>
+            <div class="section-label-row">
+              <div class="section-label">Market Heatmap <span>· Sentiment</span></div>
+              <a href="#" class="section-link">By Category →</a>
+            </div>
+            <div class="heatmap-grid" id="heatmapGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         MARKET DEPTH / ORDER BOOK
+         ============================ -->
+    <section class="depth-section">
+      <div class="container">
+        <div class="section-label-row">
+          <div class="section-label">Market Depth <span>· Live order book</span></div>
+          <div style="display:flex;gap:1.6rem;align-items:center;">
+            <span style="font-size:1.1rem;color:#555;font-family:var(--font-display);font-weight:600;">Spread: ₹1,200</span>
+            <span class="badge badge-green">Bid 68%</span>
+          </div>
+        </div>
+        <div class="depth-grid" id="depthGrid">
+          <div>
+            <div class="depth-col-title bids">Bids</div>
+            <div id="bidsDepth">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div>
+            <div class="depth-col-title asks">Asks</div>
+            <div id="asksDepth">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         HYPE STATS BAR — Live Auction Stats
+         ============================ -->
+    <section class="hype-stats-bar">
+      <div class="hype-stats-container">
+        <div class="hype-stat-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+          </svg>
+          <div>
+            <span class="hype-stat-number" id="liveCount">284</span>
+            <span class="hype-stat-label">Live Auctions</span>
+          </div>
+        </div>
+        <div class="hype-stat-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <div>
+            <span class="hype-stat-number" id="userCount">12.4K</span>
+            <span class="hype-stat-label">Users Watching</span>
+          </div>
+        </div>
+        <div class="hype-stat-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <div>
+            <span class="hype-stat-number" id="volumeCount">₹3.2Cr</span>
+            <span class="hype-stat-label">Total Volume</span>
+          </div>
+        </div>
+        <div class="hype-stat-item">
+          <a href="#" class="hype-pulse-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <span>Market Pulse</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         PRODUCT GRID — Live Auctions
+         ============================ -->
+    <section class="hype-product-grid-section" id="products">
+      <div style="max-width:1440px;margin:0 auto;">
+        <div class="hype-grid-header">
+          <h2 class="hype-grid-title">Live <span>Auctions</span></h2>
+          <div class="hype-grid-controls">
+            <div class="hype-filter-dropdown" id="filterDropdown">
+              <span>Filter by</span>
+              <span class="hype-filter-selected" id="filterLabel">All Categories</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+            <div class="hype-carousel-nav">
+              <button class="hype-carousel-btn" id="scrollLeft" aria-label="Previous">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                </svg>
+              </button>
+              <button class="hype-carousel-btn" id="scrollRight" aria-label="Next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hype-products-grid" id="productGrid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         MARKET TICKER — Mini scrolling ticker between sections
+         ============================ -->
+    <div class="pulse-stats-bar" style="background-color:#080808;">
+      <div class="container" style="overflow:hidden;">
+        <div class="pulse-stats-track" id="marketTicker">
+          <!-- Duplicate of ticker data, populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================
+         EDITORIAL SECTION
+         ============================ -->
+    <section class="editorial-section" id="editorial">
+      <div class="container">
+        <div class="editorial-header">
+          <div>
+            <h2 class="section-title">HYPE <span style="color:var(--accent-green);">Editorial</span></h2>
+            <p class="section-subtitle">Analysis, features, and stories from the front lines of the global hype economy.</p>
+          </div>
+          <a href="#" class="section-link" style="font-size:1.3rem;">Browse Archive →</a>
+        </div>
+
+        <div class="editorial-grid">
+          <!-- Featured Article -->
+          <article class="featured-article fade-in-up">
+            <div class="featured-img-wrapper">
+              <div class="gradient-orb orb-a"></div>
+              <div class="gradient-orb orb-b"></div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <div class="featured-content">
+              <div class="featured-tag-row">
+                <span class="badge badge-green">FEATURE</span>
+                <span class="badge badge-blue">MARKET ANALYSIS</span>
+              </div>
+              <h3>The Great Compression: Why Sneaker Prices Are Converging</h3>
+              <p>After 18 months of correction, the secondary sneaker market is finding its floor. We analyse the data behind the recovery and what it means for collectors and flippers alike.</p>
+              <div class="article-meta">
+                <span class="author"><span class="author-avatar" style="background:var(--accent-green);color:#000;">AK</span> Anika Kapoor</span>
+                <span class="read-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  8 min read
+                </span>
+                <span>May 25, 2026</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article Sidebar List -->
+          <div class="article-list" id="articleList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Second Row: Editorial Cards -->
+        <div class="editorial-row-two stagger-children" id="editorialCards">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         NEWSLETTER
+         ============================ -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-grid">
+          <div class="newsletter-text fade-in-up">
+            <h2>Never miss a <span style="color:var(--accent-green);">move</span>.</h2>
+            <p>Get the HYPE Market Pulse newsletter — daily market briefs, exclusive editorial, and real-time alerts delivered to your inbox. Used by 24,000+ collectors and traders.</p>
+          </div>
+          <div class="fade-in-up">
+            <form class="newsletter-form-wrap" onsubmit="event.preventDefault();alert('Thanks for subscribing! (Vision preview — this is a mock interaction.)')">
+              <input type="email" placeholder="Enter your email address" required>
+              <button type="submit" aria-label="Subscribe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </form>
+            <div class="newsletter-checkboxes">
+              <label><input type="checkbox" checked disabled> Daily Brief</label>
+              <label><input type="checkbox" checked disabled> Price Alerts</label>
+              <label><input type="checkbox" disabled> Weekly Deep Dive</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         FOOTER
+         ============================ -->
+    <footer class="main-footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">HYPE<span>.</span></div>
+            <div class="footer-tagline">The market decides.</div>
+            <p class="footer-desc">
+              HYPE is the premier live auction marketplace for sneakers, streetwear,
+              luxury watches, handbags, and collectibles. Real-time bidding.
+              Expert authentication. Global community.
+            </p>
+            <div class="social-row">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="#" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                </svg>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                </svg>
+              </a>
+              <a href="#" aria-label="Discord">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 12h.01M12 12h.01M16 12h.01M9 16c-1.5 0-3-1-3-3 0-5 2-8 6-8s6 3 6 8c0 2-1.5 3-3 3l-2 2-1-2"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h5>MARKET</h5>
+            <ul>
+              <li><a href="#">Live Auctions</a></li>
+              <li><a href="#">Market Pulse</a></li>
+              <li><a href="#">Upcoming</a></li>
+              <li><a href="#">Sold Prices</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="#">Price Index</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>SELL</h5>
+            <ul>
+              <li><a href="#">Sell With Us</a></li>
+              <li><a href="#">How It Works</a></li>
+              <li><a href="#">Seller Guide</a></li>
+              <li><a href="#">Commission &amp; Fees</a></li>
+              <li><a href="#">Payouts</a></li>
+              <li><a href="#">Seller Protection</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>COMPANY</h5>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Editorial</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>GET THE APP</h5>
+            <div class="footer-app-badges">
+              <a href="#" class="app-store-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+                  <circle cx="9" cy="10" r="1.5" fill="currentColor" stroke="none"></circle>
+                  <circle cx="15" cy="10" r="1.5" fill="currentColor" stroke="none"></circle>
+                  <path d="M8 14c1.5 2 4 3 4 3s2.5-1 4-3"></path>
+                </svg>
+                <div class="btn-text">
+                  <small>Download on the</small>
+                  <span>App Store</span>
+                </div>
+              </a>
+              <a href="#" class="app-store-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <div class="btn-text">
+                  <small>Get it on</small>
+                  <span>Google Play</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 HYPE Marketplace. All rights reserved. The market decides.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Accessibility</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ============================
+       JAVASCRIPT — Data + Animations
+       ============================ -->
+  <script>
+    // ============================================
+    // 1. MOCK MARKET DATA
+    // ============================================
+    const marketData = {
+      tickers: [
+        { symbol: 'AJ1 MOCHA', price: '₹24,500', change: '+2.4%', dir: 'up' },
+        { symbol: 'AJ1 CHI',   price: '₹33,500', change: '-1.2%', dir: 'down' },
+        { symbol: 'DUNK PANDA',price: '₹19,500', change: '+0.8%', dir: 'up' },
+        { symbol: 'YEEZY BELUGA',price:'₹28,000', change: '+3.6%', dir: 'up' },
+        { symbol: 'SUPREME BOGO',price:'₹35,000', change: '-2.9%', dir: 'down' },
+        { symbol: 'AJ4 UNIV BLUE',price:'₹32,000', change: '+1.5%', dir: 'up' },
+        { symbol: 'ROLEX SUB', price: '₹7,85,000', change: '+0.3%', dir: 'up' },
+        { symbol: 'CHANEL FLAP',price: '₹5,20,000', change: '-0.7%', dir: 'down' },
+        { symbol: 'OFF-WHITE J1',price:'₹58,000', change: '+5.2%', dir: 'up' },
+        { symbol: 'BAPE HOODIE',price:'₹22,500', change: '-0.4%', dir: 'down' },
+        { symbol: 'AJ1 MOCHA', price: '₹24,500', change: '+2.4%', dir: 'up' },
+        { symbol: 'AJ1 CHI',   price: '₹33,500', change: '-1.2%', dir: 'down' },
+        { symbol: 'DUNK PANDA',price: '₹19,500', change: '+0.8%', dir: 'up' },
+        { symbol: 'YEEZY BELUGA',price:'₹28,000', change: '+3.6%', dir: 'up' },
+        { symbol: 'SUPREME BOGO',price:'₹35,000', change: '-2.9%', dir: 'down' },
+      ],
+      indices: [
+        { name: 'HYPE 10', price: '2,847.6', change: '+38.4', pct: '+1.37%', dir: 'up', chart: 'up' },
+        { name: 'SNKR Index', price: '1,245.2', change: '+12.8', pct: '+1.04%', dir: 'up', chart: 'up' },
+        { name: 'LUXE Index', price: '4,562.0', change: '-18.2', pct: '-0.40%', dir: 'down', chart: 'down' },
+        { name: 'WATCH Index', price: '8,910.5', change: '+52.3', pct: '+0.59%', dir: 'up', chart: 'up' },
+        { name: 'STREET Index', price: '1,108.3', change: '-6.7', pct: '-0.60%', dir: 'down', chart: 'down' },
+        { name: 'APPAREL Index', price: '976.4', change: '+14.2', pct: '+1.48%', dir: 'up', chart: 'up' },
+        { name: 'BAG Index', price: '6,234.1', change: '-31.5', pct: '-0.50%', dir: 'down', chart: 'down' },
+        { name: 'COLLECT Index', price: '3,412.8', change: '+89.6', pct: '+2.70%', dir: 'up', chart: 'up' },
+      ],
+      watchlist: [
+        { name: 'Air Jordan 1 Mocha', cat: 'Sneakers', thumb: null, bid: '₹18,500', market: '₹24,500', change: '+4.2%', dir: 'up', momentum: 72, bidders: 340 },
+        { name: 'Air Jordan 1 Chicago', cat: 'Sneakers', thumb: null, bid: '₹28,800', market: '₹33,500', change: '-1.8%', dir: 'down', momentum: 45, bidders: 450 },
+        { name: 'Nike Dunk Low Panda', cat: 'Sneakers', thumb: null, bid: '₹18,500', market: '₹19,500', change: '+0.3%', dir: 'up', momentum: 22, bidders: 14 },
+        { name: 'Yeezy 350 V2 Beluga', cat: 'Sneakers', thumb: null, bid: '₹25,200', market: '₹28,000', change: '+6.8%', dir: 'up', momentum: 88, bidders: 19 },
+        { name: 'Supreme Box Logo Hoodie', cat: 'Apparel', thumb: null, bid: '₹31,000', market: '₹35,000', change: '-3.2%', dir: 'down', momentum: 31, bidders: 11 },
+        { name: 'AJ4 University Blue', cat: 'Sneakers', thumb: null, bid: '₹28,750', market: '₹32,000', change: '+1.1%', dir: 'up', momentum: 55, bidders: 8 },
+      ],
+      heatmap: [
+        { label: 'Jordan', price: '₹28,750', change: '+2.4%', sentiment: 'Strong Buy', dir: 'strong-buy' },
+        { label: 'Nike', price: '₹19,500', change: '+0.8%', sentiment: 'Buy', dir: 'buy' },
+        { label: 'Adidas', price: '₹28,000', change: '-1.2%', sentiment: 'Sell', dir: 'sell' },
+        { label: 'Supreme', price: '₹35,000', change: '-2.9%', sentiment: 'Strong Sell', dir: 'strong-sell' },
+        { label: 'Rolex', price: '₹7,85,000', change: '+0.3%', sentiment: 'Neutral', dir: 'neutral' },
+        { label: 'Chanel', price: '₹5,20,000', change: '-0.7%', sentiment: 'Sell', dir: 'sell' },
+        { label: 'Off-White', price: '₹58,000', change: '+5.2%', sentiment: 'Strong Buy', dir: 'strong-buy' },
+        { label: 'BAPE', price: '₹22,500', change: '-0.4%', sentiment: 'Neutral', dir: 'neutral' },
+        { label: 'Louis Vuitton', price: '₹1,45,000', change: '+1.8%', sentiment: 'Buy', dir: 'buy' },
+      ],
+      depth: {
+        bids: [
+          { price: '₹18,200', size: '2.4K', total: '₹43.7L' },
+          { price: '₹18,100', size: '1.8K', total: '₹32.6L' },
+          { price: '₹18,000', size: '3.1K', total: '₹55.8L' },
+          { price: '₹17,900', size: '0.9K', total: '₹16.1L' },
+          { price: '₹17,800', size: '1.2K', total: '₹21.4L' },
+          { price: '₹17,700', size: '0.6K', total: '₹10.6L' },
+        ],
+        asks: [
+          { price: '₹18,600', size: '1.1K', total: '₹20.5L' },
+          { price: '₹18,700', size: '2.3K', total: '₹43.0L' },
+          { price: '₹18,800', size: '0.8K', total: '₹15.0L' },
+          { price: '₹18,900', size: '1.5K', total: '₹28.4L' },
+          { price: '₹19,000', size: '2.0K', total: '₹38.0L' },
+          { price: '₹19,100', size: '0.7K', total: '₹13.4L' },
+        ]
+      },
+      articles: [
+        { badge: 'ANALYSIS', title: 'How Resale Platforms Are Reshaping Sneaker Pricing', meta: 'May 24 · 6 min read', emoji: '📊' },
+        { badge: 'INTERVIEW', title: 'The Collector: Inside a ₹2Cr Sneaker Vault', meta: 'May 22 · 12 min read', emoji: '🎙️' },
+        { badge: 'DATA', title: 'Q2 2026 Market Report — All Categories Ranked', meta: 'May 20 · 10 min read', emoji: '📈' },
+        { badge: 'OP ED', title: 'Why Authentication Is the Next Battleground', meta: 'May 18 · 7 min read', emoji: '✍️' },
+        { badge: 'TRENDS', title: 'The Rise of India\'s Hype Economy', meta: 'May 16 · 9 min read', emoji: '🇮🇳' },
+      ],
+      editorialCards: [
+        { icon: '📰', title: 'Daily Brief', desc: 'A curated roundup of the day\'s biggest price movements, auction highlights, and market-moving news across all categories.' },
+        { icon: '🔬', title: 'Deep Dives', desc: 'Long-form data journalism exploring the forces driving the secondary market — from resale algorithms to cultural shifts.' },
+        { icon: '🎯', title: 'Strategy Lab', desc: 'Data-backed strategies for buyers and sellers: timing the market, identifying undervalued lots, and maximising returns.' },
+      ],
+      // Product Grid data
+      products: [
+        { id: 1, title: 'Air Jordan 1 Retro High OG "Chicago"', category: 'sneakers', currentBid: '₹33,500', bids: 21, timeLeft: '2h 14m', endingSoon: false, tag: 'Nike', color: '#ef4444' },
+        { id: 2, title: 'Travis Scott x Air Jordan 1 "Mocha"', category: 'sneakers', currentBid: '₹82,000', bids: 47, timeLeft: '45m', endingSoon: true, tag: 'Travis Scott', color: '#10b981' },
+        { id: 3, title: 'Supreme Box Logo Hoodie (FW20)', category: 'apparel', currentBid: '₹42,500', bids: 15, timeLeft: '6h 30m', endingSoon: false, tag: 'Supreme', color: '#f59e0b' },
+        { id: 4, title: 'Off-White™ x Air Jordan 5 "Sail"', category: 'sneakers', currentBid: '₹58,000', bids: 33, timeLeft: '1h 05m', endingSoon: true, tag: 'Off-White', color: '#c084fc' },
+        { id: 5, title: 'Rolex Daytona 116500LN "Panda"', category: 'luxury', currentBid: '₹18,50,000', bids: 8, timeLeft: '2d 4h', endingSoon: false, tag: 'Rolex', color: '#f87171' },
+        { id: 6, title: 'Louis Vuitton x Nike Air Force 1', category: 'sneakers', currentBid: '₹1,25,000', bids: 19, timeLeft: '8h 20m', endingSoon: false, tag: 'Louis Vuitton', color: '#fb923c' },
+        { id: 7, title: 'Yeezy Slide "Resin" (Size 10)', category: 'sneakers', currentBid: '₹12,500', bids: 6, timeLeft: '1d 12h', endingSoon: false, tag: 'Yeezy', color: '#34d399' },
+        { id: 8, title: 'BAPE Shark Full Zip Hoodie (2023)', category: 'apparel', currentBid: '₹28,000', bids: 12, timeLeft: '5h 45m', endingSoon: false, tag: 'BAPE', color: '#818cf8' },
+        { id: 9, title: 'Chanel Classic Flap Bag Medium', category: 'luxury', currentBid: '₹6,80,000', bids: 4, timeLeft: '3d 0h', endingSoon: false, tag: 'Chanel', color: '#f9a8d4' },
+      ]
+    };
+
+    // ============================================
+    // 2. RENDER FUNCTIONS
+    // ============================================
+    function renderTicker() {
+      const track = document.getElementById('pulseTicker');
+      const items = marketData.tickers.map(t => {
+        const cls = t.dir === 'up' ? 'gain' : 'loss';
+        return `<div class="pulse-stat-chip">
+          <span class="ticker-symbol">${t.symbol}</span>
+          <span class="ticker-price">${t.price}</span>
+          <span class="ticker-change ${cls}">${t.change}</span>
+          <span class="ticker-divider"></span>
+        </div>`;
+      }).join('');
+      // Duplicate for seamless scroll
+      track.innerHTML = items + items;
+    }
+
+    function renderIndices() {
+      const grid = document.getElementById('indicesGrid');
+      grid.innerHTML = marketData.indices.map(idx => {
+        const isUp = idx.dir === 'up';
+        const changeClass = isUp ? 'trend-up' : 'trend-down';
+        const svgPath = isUp
+          ? '<path d="M12 5v14M5 12l7-7 7 7" stroke="currentColor" fill="none"/>'
+          : '<path d="M12 19V5M5 12l7 7 7-7" stroke="currentColor" fill="none"/>';
+        return `<div class="index-card">
+          <div class="index-header">
+            <span class="index-name">${idx.name}</span>
+            <span class="badge ${isUp ? 'badge-green' : 'badge-red'}">${idx.pct}</span>
+          </div>
+          <div class="index-price">${idx.price}</div>
+          <div class="index-change-row">
+            <span class="index-change ${changeClass}">${idx.change}</span>
+          </div>
+          <div class="index-micro-chart">
+            <svg viewBox="0 0 120 48">
+              ${isUp
+                ? '<polyline points="0,40 20,32 40,36 60,24 80,28 100,12 120,16" stroke="#10b981" stroke-width="2" fill="none"/><polygon points="0,40 0,48 120,48 120,16 100,12 80,28 60,24 40,36 20,32 0,40" fill="rgba(16,185,129,0.08)"/>'
+                : '<polyline points="0,12 20,18 40,14 60,26 80,22 100,38 120,34" stroke="#ef4444" stroke-width="2" fill="none"/><polygon points="0,12 0,48 120,48 120,34 100,38 80,22 60,26 40,14 20,18 0,12" fill="rgba(239,68,68,0.08)"/>'
+              }
+            </svg>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderWatchlist() {
+      const tbody = document.getElementById('watchlistBody');
+      tbody.innerHTML = marketData.watchlist.map((w, i) => {
+        const dir = w.dir === 'up' ? 'wl-change-up' : 'wl-change-down';
+        const barColor = w.dir === 'up' ? 'bullish' : 'bearish';
+        const initial = w.name.split(' ').slice(0,2).map(s=>s[0]).join('').substring(0,3);
+        const avatarColor = ['#10b981','#60a5fa','#f59e0b','#f87171','#c084fc','#34d399'][i % 6];
+        return `<tr>
+          <td>
+            <div class="wl-product">
+              <div class="wl-thumb" style="background:${avatarColor};color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-display);font-size:1rem;">${initial}</div>
+              <div>
+                <div class="wl-name">${w.name}</div>
+                <div class="wl-category">${w.cat}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="wl-price">${w.bid}</span></td>
+          <td><span class="wl-bid">${w.market}</span></td>
+          <td><span class="${dir}">${w.change}</span></td>
+          <td>
+            <div class="wl-bar-container">
+              <div class="wl-bar-fill ${barColor}" style="width:${w.momentum}%"></div>
+            </div>
+          </td>
+          <td><span class="wl-bidders">${w.bidders.toLocaleString()}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderHeatmap() {
+      const grid = document.getElementById('heatmapGrid');
+      grid.innerHTML = marketData.heatmap.map(h => {
+        const changeClass = h.dir === 'strong-buy' || h.dir === 'buy' ? 'trend-up' : h.dir === 'neutral' ? 'trend-flat' : 'trend-down';
+        return `<div class="heatmap-cell ${h.dir}">
+          <span class="hm-label">${h.label}</span>
+          <span class="hm-change ${changeClass}">${h.price}</span>
+          <span class="hm-sentiment">${h.change} · ${h.sentiment}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderDepth() {
+      const bidsEl = document.getElementById('bidsDepth');
+      const asksEl = document.getElementById('asksDepth');
+      const maxBid = Math.max(...marketData.depth.bids.map(d => parseInt(d.size.replace('K','')) * 1000));
+      const maxAsk = Math.max(...marketData.depth.asks.map(d => parseInt(d.size.replace('K','')) * 1000));
+
+      bidsEl.innerHTML = marketData.depth.bids.map(d => {
+        const pct = (parseInt(d.size.replace('K','')) * 1000 / maxBid) * 100;
+        return `<div class="depth-row">
+          <span class="price" style="color:var(--accent-green);">${d.price}</span>
+          <span class="size">${d.size}</span>
+          <span class="total">${d.total}</span>
+          <div class="depth-bar bids-bar" style="width:${pct}%"></div>
+        </div>`;
+      }).join('');
+
+      asksEl.innerHTML = marketData.depth.asks.map(d => {
+        const pct = (parseInt(d.size.replace('K','')) * 1000 / maxAsk) * 100;
+        return `<div class="depth-row">
+          <span class="price" style="color:var(--accent-red);">${d.price}</span>
+          <span class="size">${d.size}</span>
+          <span class="total">${d.total}</span>
+          <div class="depth-bar asks-bar" style="width:${pct}%"></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderArticles() {
+      const list = document.getElementById('articleList');
+      list.innerHTML = marketData.articles.map(a => {
+        return `<div class="article-list-item">
+          <div class="al-thumb">${a.emoji}</div>
+          <div class="al-content">
+            <span class="al-badge">${a.badge}</span>
+            <h4>${a.title}</h4>
+            <span class="al-meta">${a.meta}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderEditorialCards() {
+      const grid = document.getElementById('editorialCards');
+      grid.innerHTML = marketData.editorialCards.map(c => {
+        return `<div class="ed-card">
+          <div class="ed-icon">${c.icon}</div>
+          <h4>${c.title}</h4>
+          <p>${c.desc}</p>
+          <div class="ed-footer">
+            <span>Explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ============================================
+    // 2b. PRODUCT GRID RENDER
+    // ============================================
+    function renderProductGrid() {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+      grid.innerHTML = marketData.products.map(p => {
+        const initials = p.title.split(' ').slice(0,2).map(s=>s[0]).join('').substring(0,3);
+        return `<div class="hype-product-card">
+          <div class="hype-card-image-wrapper">
+            <div class="hype-card-image" style="background:linear-gradient(135deg, ${p.color}22 0%, #0a0a0a 100%);display:flex;align-items:center;justify-content:center;">
+              <div style="width:80px;height:80px;border-radius:50%;background:${p.color}22;border:1px solid ${p.color}44;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:1.8rem;color:${p.color};">${initials}</div>
+            </div>
+            <div class="hype-card-badges">
+              <span class="hype-card-live-badge">LIVE</span>
+              <span class="hype-card-tag">${p.tag}</span>
+            </div>
+          </div>
+          <div class="hype-card-info">
+            <h3 class="hype-card-title">${p.title}</h3>
+            <div class="hype-card-bid-row">
+              <div class="hype-card-bid">
+                <span class="hype-bid-label">Current Bid</span>
+                <span class="hype-bid-val">${p.currentBid}</span>
+              </div>
+              <div class="hype-card-timer ${p.endingSoon ? 'end-soon' : ''}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="hype-timer-text">${p.timeLeft}</span>
+              </div>
+            </div>
+            <div class="hype-card-footer">
+              <span>${p.bids} bids</span>
+              <span style="letter-spacing:0.05em;">${p.category}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ============================================
+    // 2c. MARKET TICKER (Duplicate for seamlessness)
+    // ============================================
+    function renderMarketTicker() {
+      const track = document.getElementById('marketTicker');
+      if (!track) return;
+      const items = marketData.tickers.map(t => {
+        const cls = t.dir === 'up' ? 'gain' : 'loss';
+        return `<div class="pulse-stat-chip">
+          <span class="ticker-symbol">${t.symbol}</span>
+          <span class="ticker-price">${t.price}</span>
+          <span class="ticker-change ${cls}">${t.change}</span>
+          <span class="ticker-divider"></span>
+        </div>`;
+      }).join('');
+      track.innerHTML = items + items;
+    }
+
+    // ============================================
+    // 3. INIT
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+      renderTicker();
+      renderIndices();
+      renderWatchlist();
+      renderHeatmap();
+      renderDepth();
+      renderArticles();
+      renderEditorialCards();
+      renderProductGrid();
+      renderMarketTicker();
+
+      // --- GSAP Animations ---
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Fade-in-up elements
+      gsap.utils.toArray('.fade-in-up').forEach(el => {
+        gsap.fromTo(el,
+          { y: 30, opacity: 0 },
+          {
+            y: 0, opacity: 1,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      });
+
+      // Stagger children
+      gsap.utils.toArray('.stagger-children').forEach(parent => {
+        const children = parent.children;
+        gsap.fromTo(children,
+          { y: 20, opacity: 0 },
+          {
+            y: 0, opacity: 1,
+            duration: 0.5,
+            ease: 'power2.out',
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: parent,
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      });
+
+      // --- Animate Stats Bar ---
+      gsap.utils.toArray('.hype-stat-item').forEach((item, i) => {
+        gsap.fromTo(item,
+          { y: 20, opacity: 0 },
+          {
+            y: 0, opacity: 1,
+            duration: 0.5,
+            delay: i * 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.hype-stats-bar',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      });
+
+      // --- Animate Product Cards with stagger ---
+      const productCards = document.querySelectorAll('.hype-product-card');
+      if (productCards.length) {
+        gsap.fromTo(productCards,
+          { y: 30, opacity: 0 },
+          {
+            y: 0, opacity: 1,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.hype-products-grid',
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+            }
+          }
+        );
+      }
+
+      // --- Animate the Grid Header ---
+      gsap.fromTo('.hype-grid-header',
+        { y: 20, opacity: 0 },
+        {
+          y: 0, opacity: 1,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.hype-product-grid-section',
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          }
+        }
+      );
+
+      // --- Carousel Scroll Buttons ---
+      const grid = document.getElementById('productGrid');
+      const scrollLeft = document.getElementById('scrollLeft');
+      const scrollRight = document.getElementById('scrollRight');
+
+      if (scrollLeft && scrollRight && grid) {
+        const scrollStep = 400;
+        scrollLeft.addEventListener('click', () => {
+          grid.parentElement.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+        });
+        scrollRight.addEventListener('click', () => {
+          grid.parentElement.scrollBy({ left: scrollStep, behavior: 'smooth' });
+        });
+      }
+
+      // --- Filter Dropdown Toggle ---
+      const filterDropdown = document.getElementById('filterDropdown');
+      const filterLabel = document.getElementById('filterLabel');
+      if (filterDropdown && filterLabel) {
+        let filterIndex = 0;
+        const filterOptions = ['All Categories', 'Sneakers', 'Apparel', 'Luxury'];
+        const filterMap = {
+          'All Categories': 'all',
+          'Sneakers': 'sneakers',
+          'Apparel': 'apparel',
+          'Luxury': 'luxury'
+        };
+        filterDropdown.addEventListener('click', () => {
+          filterIndex = (filterIndex + 1) % filterOptions.length;
+          const selected = filterOptions[filterIndex];
+          filterLabel.textContent = selected;
+
+          // Filter products
+          const cat = filterMap[selected];
+          const cards = document.querySelectorAll('.hype-product-card');
+          cards.forEach((card, idx) => {
+            const product = marketData.products[idx];
+            const match = cat === 'all' || product.category === cat;
+            gsap.to(card, {
+              duration: 0.3,
+              opacity: match ? 1 : 0,
+              scale: match ? 1 : 0.95,
+              ease: 'power2.out',
+              onComplete: () => {
+                card.style.display = match ? 'flex' : 'none';
+              }
+            });
+            if (!match) {
+              card.style.display = 'none';
+            } else {
+              card.style.display = 'flex';
+            }
+          });
+        });
+      }
+
+      // --- Stats Counter Animation ---
+      function animateCounter(el, target, suffix) {
+        if (!el) return;
+        const parsed = parseFloat(target.replace(/[^0-9.]/g, ''));
+        let current = 0;
+        const step = Math.ceil(parsed / 40);
+        const interval = setInterval(() => {
+          current += step;
+          if (current >= parsed) {
+            current = parsed;
+            clearInterval(interval);
+          }
+          const formatted = Number.isInteger(parsed) ? Math.floor(current) : current.toFixed(1);
+          el.textContent = formatted + (suffix || '');
+        }, 30);
+      }
+
+      // Observe stats section for counter animation
+      const statsBar = document.querySelector('.hype-stats-bar');
+      if (statsBar) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(document.getElementById('liveCount'), '284');
+              animateCounter(document.getElementById('userCount'), '12.4', 'K');
+              animateCounter(document.getElementById('volumeCount'), '3.2', 'Cr');
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        observer.observe(statsBar);
+      }
+
+      // Ticker auto-scroll (CSS animation handles this, but we duplicate content)
+      // Pulse animation on live dot
+      // Smooth scroll for nav links
+      document.querySelectorAll('.vision-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = this.getAttribute('href');
+          if (target && target.startsWith('#')) {
+            const el = document.querySelector(target);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      console.log('HYPE Vision Preview loaded successfully.');
+    });
+  </script>
+</body>
+</html>
